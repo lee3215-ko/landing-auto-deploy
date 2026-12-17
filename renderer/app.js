@@ -770,6 +770,7 @@ function collectConfig() {
       fast: !!$('crawlOptFast')?.checked,
       robots: !!$('crawlOptRobots')?.checked,
       sitemap: !!$('crawlOptSitemap')?.checked,
+      rss: $('crawlOptRss') ? !!$('crawlOptRss').checked : true,
       webpage: !!$('crawlOptWebpage')?.checked,
     },
     accountMemo: ($('accountMemoInput')?.value || ''),
@@ -4157,9 +4158,10 @@ async function submitNaverCollect() {
   const doFast = !!$('crawlOptFast')?.checked;
   const doRobots = !!$('crawlOptRobots')?.checked;
   const doSitemap = !!$('crawlOptSitemap')?.checked;
+  const doRss = $('crawlOptRss') ? !!$('crawlOptRss').checked : true;
   const doWebpage = !!$('crawlOptWebpage')?.checked;
-  if (!(doFast || doRobots || doSitemap || doWebpage)) {
-    return alert('수집 옵션을 하나 이상 선택하세요.\n(수집주기 빠르게 / robots.txt / 사이트맵 / 웹페이지 수집)');
+  if (!(doFast || doRobots || doSitemap || doRss || doWebpage)) {
+    return alert('수집 옵션을 하나 이상 선택하세요.\n(수집주기 빠르게 / robots.txt / 사이트맵 / RSS / 웹페이지 수집)');
   }
 
   const crawlNaverId = ($('crawlNaverId')?.value || '').trim();
@@ -4198,6 +4200,7 @@ async function submitNaverCollect() {
     if (doFast) opts.push('빠르게');
     if (doRobots) opts.push('robots');
     if (doSitemap) opts.push('사이트맵');
+    if (doRss) opts.push('RSS');
     if (doWebpage) opts.push('웹수집');
     const headlessOn = !!$('headlessMode')?.checked;
     crawlLog(`📡 웹페이지 수집 일괄 실행 — 사이트 ${sites.length}개 · URL ${totalUrls}개 · ${opts.join(', ')} · ${headlessOn ? '헤드리스' : '창 모드'}`);
@@ -4209,6 +4212,7 @@ async function submitNaverCollect() {
       doFast,
       doRobots,
       doSitemap,
+      doRss,
       doWebpage,
     });
 
@@ -4873,6 +4877,7 @@ async function load() {
   if ($('crawlOptFast')) $('crawlOptFast').checked = opts.fast !== false;
   if ($('crawlOptRobots')) $('crawlOptRobots').checked = opts.robots !== false;
   if ($('crawlOptSitemap')) $('crawlOptSitemap').checked = opts.sitemap !== false;
+  if ($('crawlOptRss')) $('crawlOptRss').checked = opts.rss !== false;
   if ($('crawlOptWebpage')) $('crawlOptWebpage').checked = opts.webpage !== false;
   syncBulkGenTextareasFromConfig();
   if ($('generateSitemap')) $('generateSitemap').checked = config.seoOptions?.generateSitemap !== false;
@@ -5142,7 +5147,7 @@ function setupEvents() {
   });
   $('copyCrawlUrlsBtn')?.addEventListener('click', copyCrawlUrls);
   $('clearCrawlUrlsBtn')?.addEventListener('click', clearCrawlUrls);
-  for (const id of ['crawlOptFast', 'crawlOptRobots', 'crawlOptSitemap', 'crawlOptWebpage']) {
+  for (const id of ['crawlOptFast', 'crawlOptRobots', 'crawlOptSitemap', 'crawlOptRss', 'crawlOptWebpage']) {
     $(id)?.addEventListener('change', async () => {
       await window.electronAPI.saveConfig(collectConfig());
     });

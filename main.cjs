@@ -2048,6 +2048,7 @@ ipcMain.handle('submit-naver-collect', async (event, options = {}) => {
     doFast = true,
     doRobots = true,
     doSitemap = true,
+    doRss = true,
     doWebpage = true,
   } = options;
   const config = loadConfig();
@@ -2094,6 +2095,7 @@ ipcMain.handle('submit-naver-collect', async (event, options = {}) => {
       doFast: !!doFast,
       doRobots: !!doRobots,
       doSitemap: !!doSitemap,
+      doRss: doRss !== false,
       doWebpage: !!doWebpage,
       browser: session?.browser || null,
       page: session?.page || null,
