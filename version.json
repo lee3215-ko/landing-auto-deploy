@@ -1,13 +1,12 @@
 {
-    "version":  "3.8.148",
-    "url":  "https://api.github.com/repos/lee3215-ko/landing-auto-deploy/releases/assets/895017612",
-    "download_url":  "https://github.com/lee3215-ko/landing-auto-deploy/releases/download/v3.8.148/LandingAutoDeploy.zip",
-    "api_download_url":  "https://api.github.com/repos/lee3215-ko/landing-auto-deploy/releases/assets/895017612",
-    "asset_id":  895017612,
-    "notes":  "소유확인 캡챠는 그림 주소가 없어도 창에 보이는 그림을 찍어서 읽습니다. 새 사이트는 RSS도 서치어드바이저에 제출합니다.",
+    "version":  "3.8.150",
+    "url":  "https://github.com/lee3215-ko/landing-auto-deploy/releases/download/v3.8.150/LandingAutoDeploy.zip",
+    "download_url":  "https://github.com/lee3215-ko/landing-auto-deploy/releases/download/v3.8.150/LandingAutoDeploy.zip",
+    "api_download_url":  null,
+    "asset_id":  null,
+    "notes":  "소유확인 캡챠가 OpenAI 오류 문장을 로그에 보여 주고, 키 오류나 읽기 거절이면 바로 멈춥니다.",
     "download_urls":  [
-                          "https://api.github.com/repos/lee3215-ko/landing-auto-deploy/releases/assets/895017612",
-                          "https://github.com/lee3215-ko/landing-auto-deploy/releases/download/v3.8.148/LandingAutoDeploy.zip",
+                          "https://github.com/lee3215-ko/landing-auto-deploy/releases/download/v3.8.150/LandingAutoDeploy.zip",
                           "https://github.com/lee3215-ko/landing-auto-deploy/releases/latest/download/LandingAutoDeploy.zip"
                       ]
 }
